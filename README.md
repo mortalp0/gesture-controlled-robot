@@ -2,9 +2,17 @@
 
 **Autor · Manuel Eduardo Pabón Rodrigo**
 
+Desarrollé este robot como proyecto final de la asignatura **Dispositivos Programables** durante la carrera de **Ingeniería Biomédica**.
+
 Un guante con acelerómetro MPU6050 mide la orientación de la mano. Un ESP32 clasifica cada lectura en una de cinco órdenes y la transmite por ESP-NOW a un segundo ESP32. Este repositorio permite estudiar las decisiones del clasificador sin montar el robot.
 
 > **Solo diagnóstico.** El clasificador por centroides aún requiere validación física. Mantén desconectada la alimentación de los motores. El receptor viene con la salida de motores desactivada.
+
+![Vista lateral del robot con el chasis, las ruedas y la electrónica de control](docs/img/robot.png)
+
+*Prototipo universitario de abril de 2025 · [Ver el montaje paso a paso](docs/montaje.md)*
+
+## Del gesto a la orden
 
 ```mermaid
 flowchart LR
