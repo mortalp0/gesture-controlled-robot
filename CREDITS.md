@@ -1,9 +1,7 @@
 # Autoría y procedencia
 
-**Manuel Eduardo Pabón Rodrigo** realizó el diseño y la implementación del proyecto.
+Soy **Manuel Eduardo Pabón Rodrigo**. Diseñé y armé este robot como proyecto final de Dispositivos Programables. El reporte que entregué en abril de 2025 se tituló *Control de un robot móvil mediante gestos de la mano*.
 
-«Control de un robot móvil mediante gestos de la mano», Dispositivos Programables, abril de 2025.
-
-La edición para portafolio conserva los datos NumPy, los cuatro STL y el diagrama de conexiones de los paquetes «Mano robótica - Generación de datos» y «Mano robótica - Control con ESP32». Incorpora la evaluación reproducible, el clasificador por centroides y el modo de diagnóstico del receptor.
+Para compartir el proyecto conservé los datos NumPy, los cuatro STL y el diagrama de conexiones de los paquetes «Mano robótica - Generación de datos» y «Mano robótica - Control con ESP32». Después añadí los programas para repetir la evaluación, el clasificador por centroides y el modo de diagnóstico del receptor.
 
 Las bibliotecas externas conservan sus respectivas licencias.

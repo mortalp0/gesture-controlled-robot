@@ -1,8 +1,10 @@
 # Guía del laboratorio
 
+En el guante y en el carrito usé placas del mismo tipo, pero cada una tiene un trabajo distinto. Para revisar el proyecto por partes, primero compara los resultados en la [computadora](../README.md#reproducir-el-experimento). Si tienes las dos placas, puedes seguir la orden de un monitor serie al otro con los motores desconectados.
+
 ## Compilación
 
-Desde la raíz del repositorio, en un entorno de Python con las dependencias de requirements.txt instaladas, ejecuta estos comandos.
+Separé el proyecto en cuatro programas. Con `address` puedes consultar la dirección de cada placa y con `capture` guardar lecturas del guante. Los otros dos, `transmitter` y `receiver`, son los que se comunican entre sí. Para compilarlos abre la carpeta del proyecto y activa el entorno de Python donde instalaste las dependencias de `requirements.txt`.
 
 ```sh
 python -m pip install platformio
@@ -33,11 +35,13 @@ El código está orientado al ESP32 clásico y a la API de Arduino-ESP32 2.x (ca
 3. Conecta el MPU6050 por I²C al emisor. Comprueba la orientación del sensor. Usa el mismo canal Wi-Fi en ambas placas. Carga cada sketch y compara los dos monitores serie a 115200 baudios.
 4. El emisor clasifica aproximadamente cada 200 ms. El receptor filtra por dirección y tamaño, y selecciona la orden 5 tras 600 ms sin recibir comandos o ante un valor fuera de rango. La comunicación no está cifrada. El filtro de origen no autentica al emisor.
 
+Una prueba que puedes hacer es dejar encendido el receptor y apagar el emisor. Después de unos 600 ms sin órdenes deberías ver un **5** en el receptor. Vuelve a encender el emisor y compara las dos pantallas. Si las dos muestran un 1 cuando estás haciendo el gesto de detenerte, conviene empezar por la orientación del sensor y la clasificación del gesto.
+
 El código histórico asigna IN1, IN2, IN3 e IN4 del L298N a GPIO 26, 25, 33 y 32. El modo de diagnóstico omite el PWM. La pérdida de enlace y una clasificación equivocada son fallos distintos. La espera de 600 ms no corrige órdenes erróneas repetidas.
 
 ## Datos y captura opcional
 
-Cada fila de P.npy contiene aceleraciones X, Y, Z en m/s². T.npy contiene una etiqueta por fila. La orden transmitida equivale a la etiqueta más uno.
+Guardé las tres aceleraciones de cada lectura en una fila de `P.npy`, en el orden X, Y, Z y en m/s². En la misma fila de `T.npy` puedes consultar qué gesto estaba haciendo. Hay un detalle que vale la pena tener presente al comparar los datos con el monitor serie. Las etiquetas empiezan en cero y las órdenes en uno. Por ejemplo, la etiqueta 4 de los datos se convierte en la orden 5 de parada.
 
 | Archivo | Etiqueta | Orden | Gesto | Filas |
 |---|---:|---:|---|---:|
@@ -61,7 +65,7 @@ Usa nombres nuevos sin extensión. La interfaz guarda archivos NPY en el directo
 
 ## Entrenamiento opcional de la red histórica
 
-En un entorno independiente con Python 3.11 o 3.12:
+Si quieres ver cómo se ajustan los pesos de la red neuronal, dejé el programa de entrenamiento por separado. Cada ejecución obtiene sus propios parámetros. Para probarlo usa otro entorno con Python 3.11 o 3.12.
 
 ```sh
 python -m pip install -r training/requirements.txt
